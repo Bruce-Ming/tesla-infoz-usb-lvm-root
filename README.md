@@ -37,7 +37,7 @@
                 包含 patched install.sh + 官方签名 bundle(v2.9.9) + .sig
 ```
 
-1. 插入车机后，udev 规则 `69-dm-lvm.rules` 触发 `lvm pvscan` 解析 U 盘上的PV；
+1. 插入车机后，udev 规则 `69-dm-lvm.rules` 触发 `lvm pvscan` 解析 U 盘上的 PV；
 2. exploit 以 root 执行 LBA 0 的 loader；
 3. loader 把 LBA 131072 的 agent 读到 `/tmp` 并 `setsid /bin/sh` 后台执行；
 4. agent 从 LBA 262144 提取离线 payload，本地用安装脚本内置公钥验证 ECDSA P-256 签名，运行 PlaidBox 安装器（`--popup`，P 档自动刷新桌面）；
