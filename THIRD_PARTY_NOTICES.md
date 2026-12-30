@@ -20,7 +20,6 @@ Source code for PlaidBox is available at the upstream project link above.
 These third-party files remain under AGPL-3.0; the MIT license in `LICENSE`
 applies only to the original code and documentation of this repository.
 
-
 ## Research and acknowledgements
 
 - Tesla-CMD: <https://github.com/Kaiser-DMr/Tesla-CMD>; related graphical tool: <https://github.com/Kaiser-DMr/Tesla-USB-Root>. Thanks to their authors for publishing their work.

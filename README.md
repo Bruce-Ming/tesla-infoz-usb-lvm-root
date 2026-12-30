@@ -106,7 +106,6 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 - **Tesla-CMD**：<https://github.com/Kaiser-DMr/Tesla-CMD>；相关图形化工具：<https://github.com/Kaiser-DMr/Tesla-USB-Root>。
 - **esp32-lvm-gadget**：<https://github.com/rapRabbit/esp32-lvm-gadget>；感谢其作者提供基础镜像、候选资料、遥测固件和实车研究记录。
 
-
 ### 技术背景
 
 - 目标内核：`Linux infoz 5.4.302-INFOZ #1 SMP PREEMPT Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux`
