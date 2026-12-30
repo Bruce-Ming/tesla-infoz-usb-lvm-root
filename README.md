@@ -32,6 +32,7 @@
 - [`docs/vehicle-install-status-2026-12-30.txt`](docs/vehicle-install-status-2026-12-30.txt)
 - [`docs/vehicle-install-log-2026-12-30.txt`](docs/vehicle-install-log-2026-12-30.txt)
 - [`esp32-lvm-gadget/CAR_ROOT_EVIDENCE.md`](esp32-lvm-gadget/CAR_ROOT_EVIDENCE.md)（ESP32 gadget 阶段的实车 root 证据）
+- [`docs/car-network-access.md`](docs/car-network-access.md)：root 后 SSH（`tesla.toolbox`，端口 2222）、车机 IP 查看方式与 Tailscale 组网实测记录（`REDACTED_CAR_IP`）
 
 ## 工作原理（U 盘直插）
 
@@ -62,7 +63,7 @@
 | `usb-lvm-tool/usb_lvm_tool.py` | `build` / `flash` / `inspect` 子命令 |
 | `usb-lvm-tool/assets/` | 离线安装资产（来自 PlaidBox v2.9.9，见下方引用） |
 | `esp32-lvm-gadget/` | 引用自 <https://github.com/rapRabbit/esp32-lvm-gadget> 的 ESP32-S3 USB MSC gadget 固件、候选 blob 与实车证据 |
-| `docs/` | 本次实车安装状态与完整日志 |
+| `docs/` | 本次实车安装状态、完整日志，以及 root 后 SSH / Tailscale 组网实测记录 |
 | `licenses/` | 第三方许可证（AGPL-3.0） |
 
 ## 快速开始（U 盘直插）
