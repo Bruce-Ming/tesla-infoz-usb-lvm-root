@@ -32,7 +32,7 @@
 - [`docs/vehicle-install-status-2026-12-30.txt`](docs/vehicle-install-status-2026-12-30.txt)
 - [`docs/vehicle-install-log-2026-12-30.txt`](docs/vehicle-install-log-2026-12-30.txt)
 - [`esp32-lvm-gadget/CAR_ROOT_EVIDENCE.md`](esp32-lvm-gadget/CAR_ROOT_EVIDENCE.md)（ESP32 gadget 阶段的实车 root 证据）
-- [`docs/car-network-access.md`](docs/car-network-access.md)：root 后 SSH（`tesla.toolbox`，端口 2222）、车机 IP 查看方式与 Tailscale 组网实测记录（`REDACTED_CAR_IP`）
+- [`docs/car-network-access.md`](docs/car-network-access.md)：root 后 SSH（`tesla.toolbox`，端口 2222）、车机 IP 查看方式与 Tailscale 组网实测记录
 
 ## 工作原理（U 盘直插）
 
