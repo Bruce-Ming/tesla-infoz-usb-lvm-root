@@ -21,8 +21,10 @@ These third-party files remain under AGPL-3.0; the MIT license in `LICENSE`
 applies only to the original code and documentation of this repository.
 
 
-## Prior research notes
+## Prior research: esp32-lvm-gadget
 
-- `esp32-lvm-gadget/` — original ESP32-S3 USB MSC gadget research files,
-  including the usblvm2 / B_66030 candidate data, telemetry firmware, and
-  `CAR_ROOT_EVIDENCE.md` (on-car root evidence dated 2026-12-26/27).
+- Repository: <https://github.com/rapRabbit/esp32-lvm-gadget>
+- `esp32-lvm-gadget/` — ESP32-S3 USB MSC gadget research files, including the
+  usblvm2 / B_66030 candidate data, telemetry firmware, and
+  `CAR_ROOT_EVIDENCE.md` (on-car root evidence dated 2026-12-26/27), referenced
+  from the upstream repository above.

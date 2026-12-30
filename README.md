@@ -58,7 +58,7 @@
 | `usb-lvm-tool/` | U 盘直插方案：构建 / 刷写 / 读取日志的 CLI 工具与离线资产 |
 | `usb-lvm-tool/usb_lvm_tool.py` | `build` / `flash` / `inspect` 子命令 |
 | `usb-lvm-tool/assets/` | 离线安装资产（来自 PlaidBox v2.9.9，见下方引用） |
-| `esp32-lvm-gadget/` | ESP32-S3 USB MSC gadget 固件、候选 blob 与实车证据 |
+| `esp32-lvm-gadget/` | 引用自 <https://github.com/rapRabbit/esp32-lvm-gadget> 的 ESP32-S3 USB MSC gadget 固件、候选 blob 与实车证据 |
 | `docs/` | 本次实车安装状态与完整日志 |
 | `licenses/` | 第三方许可证（AGPL-3.0） |
 
@@ -99,8 +99,8 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 
 ### 流程参考
 
-- 本机既有 ESP32 研究资料：`esp32-lvm-gadget/README.md`、`esp32-lvm-gadget/CAR_ROOT_EVIDENCE.md`、`esp32-lvm-gadget/candidates.txt`
-  - 记录了 usblvm2 / B_66030 候选的筛选过程、filter 偏移 `0x66030`、A/B 布局、44 个候选 blob 以及 ESP32 实车 root 证据。
+- **esp32-lvm-gadget**：<https://github.com/rapRabbit/esp32-lvm-gadget>
+  - 本项目 `esp32-lvm-gadget/` 目录下的 ESP32-S3 USB MSC gadget 固件、README、CAR_ROOT_EVIDENCE.md、candidates.txt 及 usblvm2 / B_66030 候选资料引用自该仓库。
 
 ### 技术背景
 
