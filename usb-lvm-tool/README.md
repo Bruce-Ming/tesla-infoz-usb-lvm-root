@@ -1,5 +1,7 @@
 # usb-lvm-tool
 
+> 仅限自有或已获明确授权的车辆用于安全研究。高风险操作，可能导致车辆异常或保修失效；使用前请阅读仓库根目录 [`DISCLAIMER.md`](../DISCLAIMER.md)。
+
 面向 Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64) 的 **U 盘直插 LVM Root + PlaidBox 离线安装** 工具，不需要 ESP32 / Wi-Fi / 车机联网。
 
 ## 原理
