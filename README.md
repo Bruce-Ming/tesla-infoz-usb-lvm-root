@@ -5,7 +5,7 @@
 > [!WARNING]
 > **仅供自有或已获明确授权的车辆进行安全研究/技术学习。** 本项目涉及车机 root 与系统修改，可能导致车辆异常、数据丢失或保修失效。使用前请务必阅读并同意 [`DISCLAIMER.md`](DISCLAIMER.md)。本项目与 Tesla, Inc. 及 PlaidBox 作者无任何隶属或背书关系。
 
-面向 **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)** 车机的 LVM2 恶意 PV 提权研究资料与工具集。
+面向 **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)** 车机的 LVM2 PV 提权研究资料与工具集。
 
 本项目提供普通 U 盘直插方案，使用 `usb-lvm-tool/` 构建镜像并读取安装结果。
 
@@ -28,7 +28,7 @@
 
 ```
 普通 U 盘整盘写入 plaidbox_install.img（无分区表，整盘作为 LVM2 PV）
-├─ LBA 0..20    已验证的 B_66030 恶意 PV blob（filter 偏移 0x66030）
+├─ LBA 0..20    已验证的 B_66030 PV blob（filter 偏移 0x66030）
 │               LBA 0 = 512B loader 脚本，LVM pvscan 解析 PV 时以 root 执行
 ├─ LBA 131072   root agent 脚本（16 扇区，≤8 KiB）
 ├─ LBA 131328   安装结果状态扇区（agent 回写）
@@ -37,7 +37,7 @@
                 包含 patched install.sh + 官方签名 bundle(v2.9.9) + .sig
 ```
 
-1. 插入车机后，udev 规则 `69-dm-lvm.rules` 触发 `lvm pvscan` 解析 U 盘上的恶意 PV；
+1. 插入车机后，udev 规则 `69-dm-lvm.rules` 触发 `lvm pvscan` 解析 U 盘上的PV；
 2. exploit 以 root 执行 LBA 0 的 loader；
 3. loader 把 LBA 131072 的 agent 读到 `/tmp` 并 `setsid /bin/sh` 后台执行；
 4. agent 从 LBA 262144 提取离线 payload，本地用安装脚本内置公钥验证 ECDSA P-256 签名，运行 PlaidBox 安装器（`--popup`，P 档自动刷新桌面）；

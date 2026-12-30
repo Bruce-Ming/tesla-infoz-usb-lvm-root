@@ -8,7 +8,7 @@
 
 ```
 U 盘整盘写入镜像（无分区表，整盘作为 LVM2 PV）
-  ├─ LBA 0..20     已验证的 B_66030 恶意 PV blob（filter 偏移 0x66030）
+  ├─ LBA 0..20     已验证的 B_66030 PV blob（filter 偏移 0x66030）
   │                LBA 0 = 512B loader 脚本，LVM pvscan 解析 PV 时以 root 执行
   ├─ LBA 131072    root agent 脚本（16 扇区，≤8KB）
   ├─ LBA 131328    安装结果状态扇区（agent 回写，供 inspect 读取）
@@ -18,7 +18,7 @@ U 盘整盘写入镜像（无分区表，整盘作为 LVM2 PV）
 ```
 
 插入车机后：
-1. udev 的 `69-dm-lvm.rules` 触发 `lvm pvscan` 解析 U 盘上的恶意 PV；
+1. udev 的 `69-dm-lvm.rules` 触发 `lvm pvscan` 解析 U 盘上的PV；
 2. exploit 以 root 执行 LBA 0 的 loader；
 3. loader 把 LBA 131072 的 agent 读到 `/tmp` 并 `setsid /bin/sh` 后台运行；
 4. agent 从 LBA 262144 提取离线 payload，本地校验官方 ECDSA P-256 签名后运行 PlaidBox 安装器
