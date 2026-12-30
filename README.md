@@ -1,5 +1,7 @@
 # tesla-infoz-usb-lvm-root
 
+[English](README.en.md) | 简体中文
+
 > [!WARNING]
 > **仅供自有或已获明确授权的车辆进行安全研究/技术学习。** 本项目涉及车机 root 与系统修改，可能导致车辆异常、数据丢失或保修失效。使用前请务必阅读并同意 [`DISCLAIMER.md`](DISCLAIMER.md)。本项目与 Tesla, Inc. 及 PlaidBox 作者无任何隶属或背书关系。
 
