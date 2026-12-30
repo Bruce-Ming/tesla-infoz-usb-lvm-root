@@ -1,0 +1,15 @@
+# Generated images (hundreds of MB)
+usb-lvm-tool/out/
+*.img
+!esp32-lvm-gadget/*.img.gz
+*.img.gz.tmp
+
+# Python
+__pycache__/
+*.pyc
+.DS_Store
+
+# macOS
+._*
+.Spotlight-V100
+.Trashes

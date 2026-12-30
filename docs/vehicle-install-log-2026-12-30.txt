@@ -1,0 +1,30 @@
+=== PLAIDBOX USB AGENT Wed Dec 30 07:19:22 PST 2026 ===
+D=/dev/sdb
+uid=0(root) gid=0(root)
+Linux infoz 5.4.302-INFOZ #1 SMP PREEMPT Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux
+D_resolved=/dev/sdb
+============================================================
+  PlaidBox 车机零补丁应用商店 · 安装/重激活二合一 (v2.9.9)
+  Server: https://plaidbox.lolis.in | Popup: 1
+============================================================
+==> [全新在线安装 PlaidBox (v2.9.9)]
+==> [1/5] 并发优选最快 Cloudflare 节点并下载官方签名安装包...
+    [CF 优选] 使用默认直连线路 (?ms)
+==> [2/5] 校验离线 ECDSA P-256 数字签名...
+    ECDSA P-256 签名验证通过。
+==> [3/5] 零数据丢失解压安装到 /opt/games/usr/appstore ...
+==> [4/5] 激活零补丁内存挂载与守护进程 (v2.9.9)...
+PlaidBox v2.9.9 enabled (Multi-Surface zero-patch RAM overlays + runit S3 survival + L1-L4 engine active).
+==> [5/5] 后台异步同步远端官方源与极客源（不阻塞桌面刷新）...
+    检查驻车 P 档安全联锁并刷新车机 UI...
+ok: run: qtcar: (pid 26665) 0s
+QtCar UI restarted.
+
+============================================================
+  PlaidBox v2.9.9 安装并激活成功！（零根分区补丁）
+============================================================
+  安装目录: /opt/games/usr/appstore
+  点击车机底部启动器「PlaidBox / 应用商店」图标即可打开。
+  车机硬重启后执行同一条命令即可免下载快速重新激活！
+install rc=0
+

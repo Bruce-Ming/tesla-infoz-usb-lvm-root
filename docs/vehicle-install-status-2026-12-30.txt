@@ -1,0 +1,8 @@
+PLAIDBOX_USB_RESULT rc=0
+time=Wed Dec 30 07:20:40 PST 2026
+uid=0(root) gid=0(root)
+Linux infoz 5.4.302-INFOZ #1 SMP PREEMPT Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux
+ok: run: qtcar: (pid 26665) 0s
+QtCar UI restarted.
+PlaidBox v2.9.9 安装并激活成功！（零根分区补丁）
+安装目录: /opt/games/usr/appstore

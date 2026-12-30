@@ -1,0 +1,28 @@
+# Third-Party Notices
+
+## PlaidBox
+
+- Project: <https://github.com/jiahao2333/PlaidBox>
+- License: GNU Affero General Public License v3.0 (AGPL-3.0)
+- License text: [`licenses/AGPL-3.0.txt`](licenses/AGPL-3.0.txt)
+- Files in this repository:
+  - `usb-lvm-tool/assets/install.sh` — copy of the official installer from
+    `https://plaidbox.lolis.in/install.sh` (v2.9.9), with the two network
+    download lines patched at build time to copy local offline files; all other
+    logic and the ECDSA P-256 signature verification are unchanged.
+  - `usb-lvm-tool/assets/pb_bundle.tar.gz` — official signed installer bundle
+    `official-v2/installer/plaidbox-infoz-cn-v2.9.9.tar.gz` (SHA-256
+    `66e47a271cdc3cd89a0e05b8eabd53aac8c754300b660f19580a4e7584f295dd`).
+  - `usb-lvm-tool/assets/pb_bundle.tar.gz.sig` — official detached signature
+    of the above bundle.
+
+Source code for PlaidBox is available at the upstream project link above.
+These third-party files remain under AGPL-3.0; the MIT license in `LICENSE`
+applies only to the original code and documentation of this repository.
+
+
+## Prior research notes
+
+- `esp32-lvm-gadget/` — original ESP32-S3 USB MSC gadget research files,
+  including the usblvm2 / B_66030 candidate data, telemetry firmware, and
+  `CAR_ROOT_EVIDENCE.md` (on-car root evidence dated 2026-12-26/27).
