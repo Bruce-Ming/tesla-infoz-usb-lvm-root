@@ -21,6 +21,9 @@ These third-party files remain under AGPL-3.0; the MIT license in `LICENSE`
 applies only to the original code and documentation of this repository.
 
 
-## Base image attribution
+## Research and acknowledgements
 
-The base image in `usb-lvm-tool/assets/B_66030_v3.img.gz` originates from <https://github.com/rapRabbit/esp32-lvm-gadget>.
+- Tesla-CMD: <https://github.com/Kaiser-DMr/Tesla-CMD>; related graphical tool: <https://github.com/Kaiser-DMr/Tesla-USB-Root>. Thanks to their authors for publishing their work.
+- esp32-lvm-gadget: <https://github.com/rapRabbit/esp32-lvm-gadget>. Thanks to its author for the ESP32-S3 research, firmware, telemetry, candidate data and on-car evidence. The base image in `usb-lvm-tool/assets/B_66030_v3.img.gz` originates from that repository. Refer to upstream for its original files and licensing.
+
+These acknowledgements describe research context; the Tesla-CMD and LVM paths are distinct and do not imply a direct code lineage.

@@ -76,6 +76,16 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 - 工具面向 macOS 的 `diskutil` / raw disk 操作；核心构建逻辑为 Python 3。
 - 离线 PlaidBox bundle 的官方文件与签名随仓库放在 `usb-lvm-tool/assets/`，`build` 时会用 `install.sh` 内置公钥重新验签。
 
+## 项目背景与发展历程
+
+本项目的整理过程先后参考了以下工作，感谢各项目作者和研究者公开分享代码、实验记录与经验：
+
+1. **Tesla-CMD 研究与工具**：感谢 [Kaiser-DMr/Tesla-CMD](https://github.com/Kaiser-DMr/Tesla-CMD) 的固件审计与 USB 命令路径研究，以及 [Tesla-USB-Root](https://github.com/Kaiser-DMr/Tesla-USB-Root) 对该思路的跨平台界面封装。Tesla-CMD 的公开验证范围与固件限制请以其项目说明为准。
+2. **ESP32 LVM gadget 研究**：感谢 [rapRabbit/esp32-lvm-gadget](https://github.com/rapRabbit/esp32-lvm-gadget) 的 ESP32-S3 USB 模拟、候选镜像、遥测实现及实车验证资料。本项目的基础镜像来自该项目；原项目的固件、候选数据和研究证据请在其仓库查阅。
+3. **本项目的普通 U 盘方案**：在上述公开研究启发下，整理普通 U 盘镜像构建、离线安装与日志读取工具，并记录本项目的实车验证结果。PlaidBox 由其原作者开发，感谢 [jiahao2333/PlaidBox](https://github.com/jiahao2333/PlaidBox) 提供应用商店与安装程序。
+
+以上按本项目参考和整理过程排列；Tesla-CMD 的 USB 命令路径与本项目使用的 LVM 路径不同，不应理解为各项目之间均有直接代码继承关系。各项目的适用固件和验证范围也不能互相推定。
+
 ## 上游项目版本
 
 另见 [Tesla-USB-Root 项目与版本概览](docs/tesla-usb-root-versions.md)。
@@ -92,6 +102,9 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
   - 本项目的 `usb-lvm-tool` 仅在官方 `install.sh` 基础上把下载来源改为本地离线文件，保留其全部安装逻辑与 ECDSA P-256 验签；未修改 PlaidBox 源码。
 
 ### 流程参考
+
+- **Tesla-CMD**：<https://github.com/Kaiser-DMr/Tesla-CMD>；相关图形化工具：<https://github.com/Kaiser-DMr/Tesla-USB-Root>。
+- **esp32-lvm-gadget**：<https://github.com/rapRabbit/esp32-lvm-gadget>；感谢其作者提供基础镜像、候选资料、遥测固件和实车研究记录。
 
 
 ### 技术背景
