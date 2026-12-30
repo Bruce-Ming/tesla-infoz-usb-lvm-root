@@ -35,7 +35,6 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 REPO = BASE.parent
-ESP32_DIR = REPO / "esp32-lvm-gadget"
 ASSETS = BASE / "assets"
 OUT = BASE / "out"
 
@@ -229,7 +228,7 @@ def build_loader(agent_bytes: int) -> bytes:
 
 
 def load_base_image() -> bytes:
-    gz = ESP32_DIR / "B_66030_v3.img.gz"
+    gz = ASSETS / "B_66030_v3.img.gz"
     if not gz.exists():
         sys.exit(f"missing base image: {gz}")
     with gzip.open(gz, "rb") as f:

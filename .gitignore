@@ -1,7 +1,8 @@
 # Generated images (hundreds of MB)
 usb-lvm-tool/out/
 *.img
-!esp32-lvm-gadget/*.img.gz
+esp32-lvm-gadget/
+docs/car-network-access.md
 *.img.gz.tmp
 
 # Python
