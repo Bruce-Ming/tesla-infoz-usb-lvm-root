@@ -5,7 +5,7 @@
 > [!WARNING]
 > **仅供自有或已获明确授权的车辆进行安全研究/技术学习。** 本项目涉及车机 root 与系统修改，可能导致车辆异常、数据丢失或保修失效。使用前请务必阅读并同意 [`DISCLAIMER.md`](DISCLAIMER.md)。本项目与 Tesla, Inc. 及 PlaidBox 作者无任何隶属或背书关系。
 
-面向 **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)** 车机的 LVM2 PV 提权研究资料与工具集。
+面向 **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)** 车机的 LVM2 PV 提权研究资料与工具集，并附带 **Intel Atom MCU2 实验性 profile**（PE 覆写值适配，尚未实车验证）。
 
 本项目提供普通 U 盘直插方案，使用 `usb-lvm-tool/` 构建镜像并读取安装结果。
 
@@ -51,7 +51,7 @@
 | `usb-lvm-tool/` | U 盘直插方案：构建 / 刷写 / 读取日志的 CLI 工具与离线资产 |
 | `usb-lvm-tool/usb_lvm_tool.py` | `build` / `flash` / `inspect` 子命令 |
 | `usb-lvm-tool/assets/` | 离线安装资产（来自 PlaidBox v2.9.9，见下方引用） |
-| `docs/` | 本次实车安装状态、完整日志，以及 root 后 SSH / Tailscale 组网实测记录 |
+| `docs/` | 本次实车安装状态、完整日志、root 后 SSH / Tailscale 组网记录，以及 [Intel Atom 实验性适配说明](docs/atom-profile.md) |
 | `licenses/` | 第三方许可证（AGPL-3.0） |
 
 ## 快速开始（U 盘直插）
@@ -59,12 +59,17 @@
 ```bash
 cd usb-lvm-tool
 
-# 1) 构建镜像（本地验签 + 生成镜像；输出到 out/）
+# 1) 构建镜像（本地验签 + 生成镜像；默认同时生成 AMD 与 Atom 实验 profile）
 python3 usb_lvm_tool.py build
+# 也可以只构建某一平台：
+# python3 usb_lvm_tool.py build --platform amd
+# python3 usb_lvm_tool.py build --platform atom
 
 # 2) 将镜像整盘写入 U 盘（仅允许 external 磁盘；自动 unmount / 回读校验 / eject）
 #    ⚠️ 会清空目标 U 盘开头并覆盖整盘 PV 布局
 python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/plaidbox_install.img
+# Atom 实验镜像（未实车验证，建议先用 root_verify_atom.img 确认）：
+# python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/plaidbox_install_atom.img
 
 # 3) 车机处于 P 档，插入 U 盘等待 1–2 分钟（安装器会在车机屏幕弹窗显示进度）
 #    拔下 U 盘插回 Mac 后读取结果：
@@ -77,6 +82,12 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 - 另会生成 `out/root_verify.img`（即已验证的 `B_66030_v3.img`），仅用于分阶段验证 root（在 LBA 131072 写入 `MARKER-7f3a9 / uid=0(root)`）。
 - 工具面向 macOS 的 `diskutil` / raw disk 操作；核心构建逻辑为 Python 3。
 - 离线 PlaidBox bundle 的官方文件与签名随仓库放在 `usb-lvm-tool/assets/`，`build` 时会用 `install.sh` 内置公钥重新验签。
+
+## Intel Atom（MCU2）实验性适配
+
+`build` 额外生成 `out/root_verify_atom.img` 与 `out/plaidbox_install_atom.img`：在 `B_66030` metadata 的 `stripes` 列表中覆写 Atom 社区数值（`pe49=0x69e17`、`pe55=0xffee4f4`、`pe59=0xffb6204`、`pe61=0xfe3cb29`），并按 LVM2 `calc_crc` 重新计算 MDA header / metadata CRC；推导 filter 偏移为 `0x6a040`。详细的 AMD/Atom 差异、原理、验证步骤与风险见 [`docs/atom-profile.md`](docs/atom-profile.md)。
+
+> **注意**：Atom profile 目前是实验性适配，未在 Intel MCU2 实车验证；不同固件版本/LVM 构建可能需要重新定位。若 Atom 上该 LVM 路径不生效，可参考 [Kaiser-DMr/Tesla-USB-Root](https://github.com/Kaiser-DMr/Tesla-USB-Root) 的 udev `REMOVE_CMD` 路线（仅适用于未修复的旧固件）。
 
 ## 项目背景与发展历程
 

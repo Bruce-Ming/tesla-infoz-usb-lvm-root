@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 > **For security research and technical learning on vehicles you own or are explicitly authorized to work on.** Root access and system modifications may cause vehicle malfunction, data loss, or loss of warranty coverage. Read [DISCLAIMER.md](DISCLAIMER.md) before use. This project is not affiliated with or endorsed by Tesla, Inc. or the author of PlaidBox.
 
-Research materials and tools for an LVM2 physical-volume privilege escalation on **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)**. The project packages a direct USB-drive workflow: build and flash an image, install PlaidBox offline, then read the installation status and logs back on a Mac. No ESP32 or vehicle network connection is required for this workflow.
+Research materials and tools for an LVM2 physical-volume privilege escalation on **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)**, with an **experimental Intel Atom MCU2 profile** (not yet validated on a vehicle). The project packages a direct USB-drive workflow: build and flash an image, install PlaidBox offline, then read the installation status and logs back on a Mac. No ESP32 or vehicle network connection is required for this workflow.
 
 ## Vehicle test
 
@@ -26,7 +26,7 @@ The image uses an existing LVM2 physical-volume research artifact. When the vehi
 | --- | --- |
 | `usb-lvm-tool/` | USB image building, flashing, inspection, and offline assets. |
 | `usb-lvm-tool/usb_lvm_tool.py` | Python CLI with `build`, `flash`, and `inspect` commands. |
-| `docs/` | Vehicle test records and subsequent SSH / Tailscale notes. |
+| `docs/` | Vehicle test records, SSH / Tailscale notes, and the [experimental Atom profile notes](docs/atom-profile.md). |
 | `licenses/` | Third-party licenses, including AGPL-3.0. |
 
 ## Quick start
@@ -45,7 +45,7 @@ With the vehicle stationary in Park, insert the drive and wait for the installer
 python3 usb_lvm_tool.py inspect --disk /dev/diskN
 ```
 
-The build also produces `out/root_verify.img` for staged root verification. See the [tool documentation](usb-lvm-tool/README.md) and [main Chinese README](README.md) for details.
+The build also produces `out/root_verify.img` for staged root verification, plus experimental Atom images (`out/root_verify_atom.img` and `out/plaidbox_install_atom.img`). See the [tool documentation](usb-lvm-tool/README.md), [Atom profile notes](docs/atom-profile.md), and [main Chinese README](README.md) for details.
 
 ## Credits
 

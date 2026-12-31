@@ -2,7 +2,7 @@
 
 > 仅限自有或已获明确授权的车辆用于安全研究。高风险操作，可能导致车辆异常或保修失效；使用前请阅读仓库根目录 [`DISCLAIMER.md`](../DISCLAIMER.md)。
 
-面向 Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64) 的 **U 盘直插 LVM Root + PlaidBox 离线安装** 工具，不需要 ESP32 / Wi-Fi / 车机联网。
+面向 Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64) 的 **U 盘直插 LVM Root + PlaidBox 离线安装** 工具，并附带 **Intel Atom MCU2 实验性 profile**（未实车验证），不需要 ESP32 / Wi-Fi / 车机联网。
 
 ## 原理
 
@@ -28,11 +28,16 @@ U 盘整盘写入镜像（无分区表，整盘作为 LVM2 PV）
 ## 用法
 
 ```bash
-# 1) 构建镜像（使用已缓存的离线 PlaidBox 资产，会本地验签）
+# 1) 构建镜像（使用已缓存的离线 PlaidBox 资产，会本地验签；默认同时生成 AMD 与 Atom profile）
 python3 usb_lvm_tool.py build
+# 仅构建指定平台：
+# python3 usb_lvm_tool.py build --platform amd
+# python3 usb_lvm_tool.py build --platform atom
 
 # 2) 刷入 U 盘（仅允许 external 磁盘，自动 unmount / 回读校验 / eject）
 python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/plaidbox_install.img
+# Atom 实验镜像（未验证）：
+# python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/plaidbox_install_atom.img
 
 # 3) 车机上插一次 U 盘，等待 1-2 分钟（安装器会弹窗显示进度），拔下插回 Mac 后读取结果
 python3 usb_lvm_tool.py inspect --disk /dev/disk12
@@ -43,8 +48,10 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 | 文件 | 说明 |
 |---|---|
 | `out/plaidbox_install.img` | **默认刷写镜像**：提权 + 离线安装 PlaidBox（约 128.5 MiB） |
-| `out/root_verify.img` | 仅验证 root 阶段镜像（即已验证的 `B_66030_v3.img`），插车机后会在 LBA 131072 写入 `MARKER-7f3a9 / uid=0(root)`，用于排障 |
-| `out/manifest.json` | 镜像大小、sha256、各扇区布局、agent/payload 长度 |
+| `out/root_verify.img` | AMD 仅验证 root 阶段镜像（即已验证的 `B_66030_v3.img`），插车机后会在 LBA 131072 写入 `MARKER-7f3a9 / uid=0(root)`，用于排障 |
+| `out/plaidbox_install_atom.img` | Atom MCU2 实验性安装镜像（已覆写 PE49/55/59/61 并重算 LVM2 metadata CRC，**未实车验证**） |
+| `out/root_verify_atom.img` | Atom MCU2 实验性 root 验证镜像（建议先刷它确认 marker） |
+| `out/manifest.json` | 镜像大小、sha256、各扇区布局、profile / PE 覆写、CRC 与 agent/payload 长度 |
 | `assets/` | 离线资产：官方 `install.sh`、`pb_bundle.tar.gz`、`pb_bundle.tar.gz.sig`（v2.9.9） |
 
 ## 说明与注意事项
@@ -57,3 +64,4 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
   build 时会校验 `install.sh` 内置公钥的 ECDSA P-256 签名。
 - 如需后续无需重刷直接恢复 PlaidBox：重新执行上面的 `flash`（同一镜像），再插一次车机即可
   （install.sh 检测到同版本已安装会走免下载快速激活）。
+- **Intel Atom（MCU2）实验适配**：使用社区分享的 Atom PE 覆写值（`pe49=0x69e17`、`pe55=0xffee4f4`、`pe59=0xffb6204`、`pe61=0xfe3cb29`），并按 LVM2 `calc_crc`（poly `0xEDB88320`，初始 `0xF597A6CF`）重算 metadata / MDA header CRC，推导 filter 偏移 `0x6a040`。目前**未在 Atom 实车验证**，详见 [`../docs/atom-profile.md`](../docs/atom-profile.md)。
