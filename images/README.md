@@ -1,6 +1,6 @@
 # 预构建镜像（可直接下载刷写）
 
-本目录包含已构建好的 U 盘整盘镜像（gzip 压缩），由 `usb-lvm-tool/usb_lvm_tool.py build` 生成。
+本目录包含已构建好的 U 盘整盘镜像（gzip 压缩），由 `usb-lvm-tool/usb_lvm_tool.py build` 生成；它们也发布在 [Releases v1.0.0](https://github.com/Bruce-Ming/tesla-infoz-usb-lvm-root/releases/tag/v1.0.0) 页面。
 
 | 文件 | 平台 | 状态 | 用途 |
 |---|---|---|---|

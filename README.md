@@ -79,7 +79,7 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 
 ### 直接使用预构建镜像
 
-仓库 `images/` 目录已提交压缩后的成品镜像（约 1.5 MB），无需本地构建即可下载刷写：
+仓库 `images/` 目录已提交压缩后的成品镜像（约 1.5 MB），同时发布在 [GitHub Releases v1.0.0](https://github.com/Bruce-Ming/tesla-infoz-usb-lvm-root/releases/tag/v1.0.0)，可直接下载刷写：
 
 | 文件 | 说明 |
 |---|---|
