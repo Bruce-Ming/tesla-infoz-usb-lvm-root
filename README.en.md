@@ -26,6 +26,7 @@ The image uses an existing LVM2 physical-volume research artifact. When the vehi
 | --- | --- |
 | `usb-lvm-tool/` | USB image building, flashing, inspection, and offline assets. |
 | `usb-lvm-tool/usb_lvm_tool.py` | Python CLI with `build`, `flash`, and `inspect` commands. |
+| `images/` | Prebuilt gzip-compressed images for direct download and flashing (see `images/README.md` and `SHA256SUMS.txt`). |
 | `docs/` | Vehicle test records, SSH / Tailscale notes, and the [experimental Atom profile notes](docs/atom-profile.md). |
 | `licenses/` | Third-party licenses, including AGPL-3.0. |
 
@@ -45,7 +46,7 @@ With the vehicle stationary in Park, insert the drive and wait for the installer
 python3 usb_lvm_tool.py inspect --disk /dev/diskN
 ```
 
-The build also produces `out/root_verify.img` for staged root verification, plus experimental Atom images (`out/root_verify_atom.img` and `out/plaidbox_install_atom.img`). See the [tool documentation](usb-lvm-tool/README.md), [Atom profile notes](docs/atom-profile.md), and [main Chinese README](README.md) for details.
+The build also produces `out/root_verify.img` for staged root verification, plus experimental Atom images (`out/root_verify_atom.img` and `out/plaidbox_install_atom.img`). Prebuilt gzip-compressed images are committed under `images/` so users can download and flash directly; `flash --image` accepts both `.img` and `.img.gz`. See the [tool documentation](usb-lvm-tool/README.md), [Atom profile notes](docs/atom-profile.md), and [main Chinese README](README.md) for details.
 
 ## Credits
 

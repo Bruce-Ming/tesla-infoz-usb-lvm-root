@@ -4,6 +4,7 @@ usb-lvm-tool/out/
 esp32-lvm-gadget/
 docs/car-network-access.md
 *.img.gz.tmp
+!images/*.img.gz
 
 # Python
 __pycache__/

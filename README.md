@@ -49,7 +49,8 @@
 | 路径 | 说明 |
 |---|---|
 | `usb-lvm-tool/` | U 盘直插方案：构建 / 刷写 / 读取日志的 CLI 工具与离线资产 |
-| `usb-lvm-tool/usb_lvm_tool.py` | `build` / `flash` / `inspect` 子命令 |
+| `usb-lvm-tool/usb_lvm_tool.py` | `build` / `flash` / `inspect` 子命令（支持直接刷写 `.img.gz`） |
+| `images/` | **预构建镜像（gzip 压缩）**：可直接下载刷写，见 [`images/README.md`](images/README.md) 与 `images/SHA256SUMS.txt` |
 | `usb-lvm-tool/assets/` | 离线安装资产（来自 PlaidBox v2.9.9，见下方引用） |
 | `docs/` | 本次实车安装状态、完整日志、root 后 SSH / Tailscale 组网记录，以及 [Intel Atom 实验性适配说明](docs/atom-profile.md) |
 | `licenses/` | 第三方许可证（AGPL-3.0） |
@@ -76,11 +77,33 @@ python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/plaidbox_install.im
 python3 usb_lvm_tool.py inspect --disk /dev/disk12
 ```
 
+### 直接使用预构建镜像
+
+仓库 `images/` 目录已提交压缩后的成品镜像（约 1.5 MB），无需本地构建即可下载刷写：
+
+| 文件 | 说明 |
+|---|---|
+| `images/plaidbox_install.img.gz` | AMD 已验证安装镜像 |
+| `images/root_verify.img.gz` | AMD 已验证 root 验证镜像 |
+| `images/plaidbox_install_atom.img.gz` | Atom 实验性安装镜像 |
+| `images/root_verify_atom.img.gz` | Atom 实验性 root 验证镜像 |
+
+```bash
+curl -fL -O https://raw.githubusercontent.com/Bruce-Ming/tesla-infoz-usb-lvm-root/main/images/plaidbox_install.img.gz
+curl -fL -O https://raw.githubusercontent.com/Bruce-Ming/tesla-infoz-usb-lvm-root/main/images/SHA256SUMS.txt
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+cd usb-lvm-tool
+python3 usb_lvm_tool.py flash --disk /dev/diskN --image ../images/plaidbox_install.img.gz
+```
+
+`flash` 会自动解压 `.img.gz`、写入、回读校验并弹出 U 盘。详细说明与校验值见 [`images/README.md`](images/README.md)。
+
 说明：
 
 - `build` 默认使用 `B_66030_v3.img.gz` 作为 128 MiB 基底，保留已验证的 PV 元数据，仅替换 LBA 0 loader 并追加 agent 与离线 payload。
 - 另会生成 `out/root_verify.img`（即已验证的 `B_66030_v3.img`），仅用于分阶段验证 root（在 LBA 131072 写入 `MARKER-7f3a9 / uid=0(root)`）。
 - 工具面向 macOS 的 `diskutil` / raw disk 操作；核心构建逻辑为 Python 3。
+- `build` 同时会生成 `images/*.img.gz` 与 `images/SHA256SUMS.txt`；`flash --image` 同时接受原始 `.img` 和压缩的 `.img.gz`。
 - 离线 PlaidBox bundle 的官方文件与签名随仓库放在 `usb-lvm-tool/assets/`，`build` 时会用 `install.sh` 内置公钥重新验签。
 
 ## Intel Atom（MCU2）实验性适配

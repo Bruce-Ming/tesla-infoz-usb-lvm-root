@@ -36,8 +36,11 @@ python3 usb_lvm_tool.py build
 
 # 2) 刷入 U 盘（仅允许 external 磁盘，自动 unmount / 回读校验 / eject）
 python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/plaidbox_install.img
+# 也可以直接刷写仓库预构建的压缩镜像（会自动解压）：
+# python3 usb_lvm_tool.py flash --disk /dev/disk12 --image ../images/plaidbox_install.img.gz
 # Atom 实验镜像（未验证）：
 # python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/plaidbox_install_atom.img
+# python3 usb_lvm_tool.py flash --disk /dev/disk12 --image ../images/plaidbox_install_atom.img.gz
 
 # 3) 车机上插一次 U 盘，等待 1-2 分钟（安装器会弹窗显示进度），拔下插回 Mac 后读取结果
 python3 usb_lvm_tool.py inspect --disk /dev/disk12
@@ -52,6 +55,7 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 | `out/plaidbox_install_atom.img` | Atom MCU2 实验性安装镜像（已覆写 PE49/55/59/61 并重算 LVM2 metadata CRC，**未实车验证**） |
 | `out/root_verify_atom.img` | Atom MCU2 实验性 root 验证镜像（建议先刷它确认 marker） |
 | `out/manifest.json` | 镜像大小、sha256、各扇区布局、profile / PE 覆写、CRC 与 agent/payload 长度 |
+| `../images/*.img.gz` | 预构建压缩镜像（每次 `build` 自动更新），可直接下载刷写；同时生成 `../images/SHA256SUMS.txt` |
 | `assets/` | 离线资产：官方 `install.sh`、`pb_bundle.tar.gz`、`pb_bundle.tar.gz.sig`（v2.9.9） |
 
 ## 说明与注意事项

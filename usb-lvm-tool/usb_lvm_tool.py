@@ -34,6 +34,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 from pathlib import Path
 
@@ -41,6 +42,7 @@ BASE = Path(__file__).resolve().parent
 REPO = BASE.parent
 ASSETS = BASE / "assets"
 OUT = BASE / "out"
+IMAGES_DIR = REPO / "images"
 
 SECTOR = 512
 BASE_SIZE = 128 * 1024 * 1024  # 128 MiB virtual/devices PV size of B_66030
@@ -364,6 +366,20 @@ def patch_lvm_metadata_pe(img: bytearray, overrides: dict[int, int]) -> dict:
     }
 
 
+def gzip_image(src_path: Path, dst_gz: Path):
+    dst_gz.parent.mkdir(parents=True, exist_ok=True)
+    with open(src_path, "rb") as fi, open(dst_gz, "wb") as fo:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=fo, mtime=0, compresslevel=9) as gz:
+            shutil.copyfileobj(fi, gz, length=8 << 20)
+
+
+def write_images_checksums():
+    lines = []
+    for gz in sorted(IMAGES_DIR.glob("*.img.gz")):
+        lines.append(f"{sha256_file(gz)}  {gz.name}")
+    (IMAGES_DIR / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n")
+
+
 def cmd_build(args):
     ensure_assets()
     OUT.mkdir(exist_ok=True)
@@ -404,6 +420,10 @@ def cmd_build(args):
         inst_path.write_bytes(img)
         images[prof["install_img"]] = {"size": len(img), "sha256": sha256_file(inst_path)}
 
+        # Also publish compact compressed images in images/ for direct git download.
+        gzip_image(rv_path, IMAGES_DIR / (prof["root_verify_img"] + ".gz"))
+        gzip_image(inst_path, IMAGES_DIR / (prof["install_img"] + ".gz"))
+
         profile_info[pkey] = {
             "name": prof["name"],
             "verified": prof["verified"],
@@ -437,6 +457,7 @@ def cmd_build(args):
         "images": images,
     }
     (OUT / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    write_images_checksums()
     print(f"agent={len(agent)}B loader={len(loader)}B payload={len(payload)}B")
     for name, info in images.items():
         print(f"sha256({name})={info['sha256']}")
@@ -475,62 +496,84 @@ def cmd_flash(args):
 
     image = Path(args.image)
     if not image.is_absolute():
-        image = BASE / image
+        if image.exists():
+            image = image.resolve()
+        else:
+            image = BASE / image
     if not image.exists():
         sys.exit(f"image not found: {image}")
-    img_size = image.stat().st_size
-    print(f"image : {image} ({img_size} bytes)")
-    if size and img_size > size:
-        sys.exit("image larger than USB disk")
 
-    raw = raw_disk_node(dev_node)
+    temp_image = None
+    flash_path = image
+    if image.name.endswith(".gz"):
+        tmp = tempfile.NamedTemporaryFile(prefix="usb-lvm-", suffix=".img", delete=False)
+        tmp.close()
+        temp_image = Path(tmp.name)
+        print(f"extracting {image} -> {temp_image}")
+        with gzip.open(image, "rb") as src, open(temp_image, "wb") as dst:
+            shutil.copyfileobj(src, dst, length=8 << 20)
+        flash_path = temp_image
 
-    # Unmount any volumes on the disk before raw write.
-    run(["diskutil", "unmountDisk", dev_node], check=False)
+    try:
+        img_size = flash_path.stat().st_size
+        print(f"image : {image} ({img_size} bytes uncompressed)")
+        if size and img_size > size:
+            sys.exit("image larger than USB disk")
 
-    bs = "4m"
-    if os.access(raw, os.W_OK):
-        dd_cmd = ["dd", f"if={image}", f"of={raw}", f"bs={bs}", "conv=sync"]
-    elif args.sudo:
-        dd_cmd = ["sudo", "-A", "dd", f"if={image}", f"of={raw}", f"bs={bs}", "conv=sync"]
-    else:
-        sys.exit(f"no write permission to {raw}; re-run with --sudo")
-    run(dd_cmd)
-    run(["sync"], check=False)
+        raw = raw_disk_node(dev_node)
 
-    # Readback verification of the written image (direct read if permitted, else via sudo).
-    local_hash = sha256_file(image)
-    blocks = (img_size + 511) // 512
-    remote_hash = None
-    if os.access(raw, os.R_OK):
-        h = hashlib.sha256()
-        with open(raw, "rb") as fr:
-            remain = img_size
-            while remain > 0:
-                b = fr.read(min(8 << 20, remain))
-                if not b:
-                    break
-                h.update(b)
-                remain -= len(b)
-        remote_hash = h.hexdigest()
-    elif shutil.which("sudo"):
-        cp = subprocess.run(
-            ["sudo", "-A", "sh", "-c",
-             f"dd if={raw} bs=512 count={blocks} status=none | shasum -a 256"],
-            capture_output=True, text=True)
-        if cp.returncode == 0 and cp.stdout.strip():
-            remote_hash = cp.stdout.split()[0]
+        # Unmount any volumes on the disk before raw write.
+        run(["diskutil", "unmountDisk", dev_node], check=False)
+
+        bs = "4m"
+        if os.access(raw, os.W_OK):
+            dd_cmd = ["dd", f"if={flash_path}", f"of={raw}", f"bs={bs}", "conv=sync"]
+        elif args.sudo:
+            dd_cmd = ["sudo", "-A", "dd", f"if={flash_path}", f"of={raw}", f"bs={bs}", "conv=sync"]
         else:
-            print("warning: could not read back device for verification:", cp.stderr.strip())
-    if remote_hash is not None:
-        if remote_hash != local_hash:
-            sys.exit(f"readback verification FAILED: local={local_hash} device={remote_hash}")
-        print(f"readback verified {img_size} bytes sha256={local_hash}")
-    else:
-        print("warning: readback skipped (no permission)")
+            sys.exit(f"no write permission to {raw}; re-run with --sudo")
+        run(dd_cmd)
+        run(["sync"], check=False)
 
-    run(["diskutil", "eject", dev_node], check=False)
-    print("flash complete; USB ejected.")
+        # Readback verification of the written image (direct read if permitted, else via sudo).
+        local_hash = sha256_file(flash_path)
+        blocks = (img_size + 511) // 512
+        remote_hash = None
+        if os.access(raw, os.R_OK):
+            h = hashlib.sha256()
+            with open(raw, "rb") as fr:
+                remain = img_size
+                while remain > 0:
+                    b = fr.read(min(8 << 20, remain))
+                    if not b:
+                        break
+                    h.update(b)
+                    remain -= len(b)
+            remote_hash = h.hexdigest()
+        elif shutil.which("sudo"):
+            cp = subprocess.run(
+                ["sudo", "-A", "sh", "-c",
+                 f"dd if={raw} bs=512 count={blocks} status=none | shasum -a 256"],
+                capture_output=True, text=True)
+            if cp.returncode == 0 and cp.stdout.strip():
+                remote_hash = cp.stdout.split()[0]
+            else:
+                print("warning: could not read back device for verification:", cp.stderr.strip())
+        if remote_hash is not None:
+            if remote_hash != local_hash:
+                sys.exit(f"readback verification FAILED: local={local_hash} device={remote_hash}")
+            print(f"readback verified {img_size} bytes sha256={local_hash}")
+        else:
+            print("warning: readback skipped (no permission)")
+
+        run(["diskutil", "eject", dev_node], check=False)
+        print("flash complete; USB ejected.")
+    finally:
+        if temp_image is not None:
+            try:
+                temp_image.unlink()
+            except OSError:
+                pass
 
 
 def read_raw(raw_node: str, offset: int, length: int) -> bytes:
