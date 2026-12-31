@@ -26,7 +26,7 @@ The image uses an existing LVM2 physical-volume research artifact. When the vehi
 | --- | --- |
 | `usb-lvm-tool/` | USB image building, flashing, inspection, and offline assets. |
 | `usb-lvm-tool/usb_lvm_tool.py` | Python CLI with `build`, `flash`, and `inspect` commands. |
-| `images/` | Prebuilt gzip-compressed images for direct download and flashing (see `images/README.md` and `SHA256SUMS.txt`). |
+| `images/` | Prebuilt gzip-compressed images for direct download and flashing; also attached to [GitHub Releases v1.0.0](https://github.com/Bruce-Ming/tesla-infoz-usb-lvm-root/releases/tag/v1.0.0) (see `images/README.md` and `SHA256SUMS.txt`). |
 | `docs/` | Vehicle test records, SSH / Tailscale notes, and the [experimental Atom profile notes](docs/atom-profile.md). |
 | `licenses/` | Third-party licenses, including AGPL-3.0. |
 
@@ -36,7 +36,9 @@ The build uses Python 3; flashing and inspection use macOS disk tools. **Flashin
 
 ```bash
 cd usb-lvm-tool
-python3 usb_lvm_tool.py build
+python3 usb_lvm_tool.py build                      # AMD + experimental Atom profiles
+# python3 usb_lvm_tool.py build --platform amd
+# python3 usb_lvm_tool.py build --platform atom
 python3 usb_lvm_tool.py flash --disk /dev/diskN --image out/plaidbox_install.img
 ```
 
@@ -46,7 +48,37 @@ With the vehicle stationary in Park, insert the drive and wait for the installer
 python3 usb_lvm_tool.py inspect --disk /dev/diskN
 ```
 
-The build also produces `out/root_verify.img` for staged root verification, plus experimental Atom images (`out/root_verify_atom.img` and `out/plaidbox_install_atom.img`). Prebuilt gzip-compressed images are committed under `images/` so users can download and flash directly; `flash --image` accepts both `.img` and `.img.gz`. See the [tool documentation](usb-lvm-tool/README.md), [Atom profile notes](docs/atom-profile.md), and [main Chinese README](README.md) for details.
+### Prebuilt images (GitHub Releases v1.0.0)
+
+No local build is required. The ready-to-flash images are attached to the [v1.0.0 release](https://github.com/Bruce-Ming/tesla-infoz-usb-lvm-root/releases/tag/v1.0.0) and also committed under `images/` (about 1.5 MB compressed in total):
+
+| File | Platform | Status | Purpose |
+| --- | --- | --- | --- |
+| `plaidbox_install.img.gz` | AMD Ryzen INFOZ (2026.26.300.12) | ✅ Verified on vehicle | Root + offline PlaidBox v2.9.9 installation |
+| `root_verify.img.gz` | AMD Ryzen INFOZ | ✅ Verified on vehicle | Root verification only (writes marker to LBA 131072) |
+| `plaidbox_install_atom.img.gz` | Intel Atom MCU2 | ⚠️ Experimental, not validated on vehicle | Atom PE-override profile + offline PlaidBox installation |
+| `root_verify_atom.img.gz` | Intel Atom MCU2 | ⚠️ Experimental, not validated on vehicle | Atom PE-override profile, root verification only |
+
+`SHA256SUMS.txt` contains the SHA-256 checksums of the four `.img.gz` files.
+
+```bash
+# Download an image and checksums
+curl -fL -O https://github.com/Bruce-Ming/tesla-infoz-usb-lvm-root/releases/download/v1.0.0/plaidbox_install.img.gz
+curl -fL -O https://github.com/Bruce-Ming/tesla-infoz-usb-lvm-root/releases/download/v1.0.0/SHA256SUMS.txt
+shasum -a 256 -c SHA256SUMS.txt --ignore-missing
+
+# Flash directly (.img.gz is decompressed automatically, written, read back and verified)
+cd usb-lvm-tool
+python3 usb_lvm_tool.py flash --disk /dev/diskN --image ../images/plaidbox_install.img.gz
+```
+
+For the experimental Atom profile, validate root first with `root_verify_atom.img.gz` and check the marker via `inspect` before trying the install image.
+
+### Intel Atom (MCU2) experimental profile
+
+The Atom profile patches the `B_66030` metadata `stripes` PE values to the community Atom values (`pe49=0x69e17`, `pe55=0xffee4f4`, `pe59=0xffb6204`, `pe61=0xfe3cb29`) and recomputes the LVM2 metadata and MDA header CRC32 checksums using `calc_crc` (poly `0xEDB88320`, initial `0xF597A6CF`). The derived filter offset is `0x6a040` (`pe49 + 0x229`). This profile has **not** been validated on a real Intel Atom vehicle; firmware/LVM builds may differ. See [Atom profile notes](docs/atom-profile.md) (Chinese) for details and risks.
+
+The build also produces `out/root_verify.img` for staged root verification, plus experimental Atom images (`out/root_verify_atom.img` and `out/plaidbox_install_atom.img`). `flash --image` accepts both raw `.img` and compressed `.img.gz`. See the [tool documentation](usb-lvm-tool/README.md), [Atom profile notes](docs/atom-profile.md), and [main Chinese README](README.md) for details.
 
 ## Credits
 
