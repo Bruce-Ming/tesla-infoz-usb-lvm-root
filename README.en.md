@@ -8,13 +8,15 @@ Research materials and tools for an LVM2 physical-volume privilege escalation on
 
 ## Vehicle test
 
+**User report:** A user reports that the project works on **2026.38.6 / AMD / HW4**. This report has not been independently verified by the project maintainers.
+
 On December 30, 2026, the workflow was tested on one Tesla INFOZ system running 2026.26.300.12 with a 32.8 GB USB drive. The recorded results include:
 
 - `PLAIDBOX_USB_RESULT rc=0` and `uid=0(root) gid=0(root)`.
 - Kernel: `Linux infoz 5.4.302-INFOZ #1 SMP PREEMPT Tue Jan 1 00:00:00 UTC 1980 x86_64`.
 - PlaidBox v2.9.9 signature verification and installation succeeded; the log records a Park safety interlock check and QtCar UI restart.
 
-See the [status record](docs/vehicle-install-status-2026-12-30.txt) and [installation log](docs/vehicle-install-log-2026-12-30.txt). Compatibility with other versions or vehicles has not been verified.
+See the [status record](docs/vehicle-install-status-2026-12-30.txt) and [installation log](docs/vehicle-install-log-2026-12-30.txt). Apart from the user report above, compatibility with other versions or vehicles has not been verified.
 
 ## How it works
 
