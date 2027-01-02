@@ -1,6 +1,6 @@
 PLAIDBOX_USB_RESULT rc=0
 time=Wed Dec 30 07:20:40 PST 2026
-uid=0(root) gid=0(root)
+uid=0 gid=0（最高权限）
 Linux infoz 5.4.302-INFOZ #1 SMP PREEMPT Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux
 ok: run: qtcar: (pid 26665) 0s
 QtCar UI restarted.

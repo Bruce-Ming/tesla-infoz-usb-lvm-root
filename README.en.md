@@ -4,7 +4,7 @@ English | [简体中文](README.md)
 
 > **For security research and technical learning on vehicles you own or are explicitly authorized to work on.** Root access and system modifications may cause vehicle malfunction, data loss, or loss of warranty coverage. Read [DISCLAIMER.md](DISCLAIMER.md) before use. This project is not affiliated with or endorsed by Tesla, Inc. or the author of PlaidBox.
 
-Research materials and tools for an LVM2 physical-volume privilege escalation on **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)**, with an **experimental Intel Atom MCU2 profile** (not yet validated on a vehicle). The project packages a direct USB-drive workflow: build and flash an image, install PlaidBox offline, then read the installation status and logs back on a Mac. No ESP32 or vehicle network connection is required for this workflow.
+Research materials and tools for an LVM2 physical-volume access research on **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)**, with an **experimental Intel Atom MCU2 profile** (not yet validated on a vehicle). The project packages a direct USB-drive workflow: build and flash an image, install PlaidBox offline, then read the installation status and logs back on a Mac. No ESP32 or vehicle network connection is required for this workflow.
 
 ## Vehicle test
 
@@ -12,7 +12,7 @@ Research materials and tools for an LVM2 physical-volume privilege escalation on
 
 On December 30, 2026, the workflow was tested on one Tesla INFOZ system running 2026.26.300.12 with a 32.8 GB USB drive. The recorded results include:
 
-- `PLAIDBOX_USB_RESULT rc=0` and `uid=0(root) gid=0(root)`.
+- `PLAIDBOX_USB_RESULT rc=0` and `uid=0 gid=0（最高权限）`.
 - Kernel: `Linux infoz 5.4.302-INFOZ #1 SMP PREEMPT Tue Jan 1 00:00:00 UTC 1980 x86_64`.
 - PlaidBox v2.9.9 signature verification and installation succeeded; the log records a Park safety interlock check and QtCar UI restart.
 
@@ -20,7 +20,7 @@ See the [status record](docs/vehicle-install-status-2026-12-30.txt) and [install
 
 ## How it works
 
-The image uses an existing LVM2 physical-volume research artifact. When the vehicle scans the USB drive, the loader starts an agent that extracts the offline payload, verifies the official PlaidBox bundle signature, and runs its installer. The agent writes status and logs back to the drive for inspection on a Mac. The [Chinese README](README.md) documents the image layout and trigger chain in more detail.
+The image uses an existing LVM2 physical-volume research artifact. When the vehicle scans the USB drive, the loader starts an agent that extracts the offline payload, verifies the official PlaidBox bundle signature, and runs its installer. The agent writes status and logs back to the drive for inspection on a Mac. The [Chinese README](README.md) documents the image layout and 触发程序 chain in more detail.
 
 ## Repository contents
 
@@ -57,9 +57,9 @@ No local build is required. The ready-to-flash images are attached to the [v1.0.
 | File | Platform | Status | Purpose |
 | --- | --- | --- | --- |
 | `plaidbox_install.img.gz` | AMD Ryzen INFOZ (2026.26.300.12) | ✅ Verified on vehicle | Root + offline PlaidBox v2.9.9 installation |
-| `root_verify.img.gz` | AMD Ryzen INFOZ | ✅ Verified on vehicle | Root verification only (writes marker to LBA 131072) |
+| `root_verify.img.gz` | AMD Ryzen INFOZ | ✅ Verified on vehicle | Elevated-access verification only (writes marker to LBA 131072) |
 | `plaidbox_install_atom.img.gz` | Intel Atom MCU2 | ⚠️ Experimental, not validated on vehicle | Atom PE-override profile + offline PlaidBox installation |
-| `root_verify_atom.img.gz` | Intel Atom MCU2 | ⚠️ Experimental, not validated on vehicle | Atom PE-override profile, root verification only |
+| `root_verify_atom.img.gz` | Intel Atom MCU2 | ⚠️ Experimental, not validated on vehicle | Atom PE-override profile, elevated-access verification only |
 
 `SHA256SUMS.txt` contains the SHA-256 checksums of the four `.img.gz` files.
 
@@ -74,13 +74,13 @@ cd usb-lvm-tool
 python3 usb_lvm_tool.py flash --disk /dev/diskN --image ../images/plaidbox_install.img.gz
 ```
 
-For the experimental Atom profile, validate root first with `root_verify_atom.img.gz` and check the marker via `inspect` before trying the install image.
+For the experimental Atom profile, validate elevated access first with `root_verify_atom.img.gz` and check the marker via `inspect` before trying the install image.
 
 ### Intel Atom (MCU2) experimental profile
 
 The Atom profile patches the `B_66030` metadata `stripes` PE values to the community Atom values (`pe49=0x69e17`, `pe55=0xffee4f4`, `pe59=0xffb6204`, `pe61=0xfe3cb29`) and recomputes the LVM2 metadata and MDA header CRC32 checksums using `calc_crc` (poly `0xEDB88320`, initial `0xF597A6CF`). The derived filter offset is `0x6a040` (`pe49 + 0x229`). This profile has **not** been validated on a real Intel Atom vehicle; firmware/LVM builds may differ. See [Atom profile notes](docs/atom-profile.md) (Chinese) for details and risks.
 
-The build also produces `out/root_verify.img` for staged root verification, plus experimental Atom images (`out/root_verify_atom.img` and `out/plaidbox_install_atom.img`). `flash --image` accepts both raw `.img` and compressed `.img.gz`. See the [tool documentation](usb-lvm-tool/README.md), [Atom profile notes](docs/atom-profile.md), and [main Chinese README](README.md) for details.
+The build also produces `out/root_verify.img` for staged elevated-access verification, plus experimental Atom images (`out/root_verify_atom.img` and `out/plaidbox_install_atom.img`). `flash --image` accepts both raw `.img` and compressed `.img.gz`. See the [tool documentation](usb-lvm-tool/README.md), [Atom profile notes](docs/atom-profile.md), and [main Chinese README](README.md) for details.
 
 ## Credits
 

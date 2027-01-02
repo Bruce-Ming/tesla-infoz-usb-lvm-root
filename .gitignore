@@ -15,3 +15,5 @@ __pycache__/
 ._*
 .Spotlight-V100
 .Trashes
+postroot-tools/backups/
+postroot-tools/cache/

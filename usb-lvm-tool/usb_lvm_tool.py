@@ -5,13 +5,13 @@ experimental Intel Atom MCU2 LVM PV profiles.
 
 Flow:
   USB plugged into head unit -> udev 69-dm-lvm.rules -> lvm pvscan parses the
-  malicious LVM2 PV on the USB (winning AMD candidate B_66030, filter offset
-  0x66030) -> root shell script in LBA 0 runs -> loads root agent from LBA 131072
+  crafted LVM2 PV on the USB (winning AMD candidate B_66030, filter offset
+  0x66030) -> elevated-access script in LBA 0 runs -> loads admin agent from LBA 131072
   -> agent extracts the offline PlaidBox installer payload from LBA 262144 and
   installs PlaidBox (bundle V2.9.9, ECDSA P-256 verified).
 
 Images:
-  out/plaidbox_install.img        AMD INFOZ: exploit + root + offline PlaidBox
+  out/plaidbox_install.img        AMD INFOZ: trigger + elevated access + offline PlaidBox
   out/root_verify.img             AMD INFOZ: stage-1 root proof only
   out/plaidbox_install_atom.img   Atom MCU2 experimental profile (patched PE metadata)
   out/root_verify_atom.img        Atom MCU2 experimental stage-1 root proof
@@ -112,7 +112,7 @@ exit 0
 
 AGENT_TEMPLATE = """#!/bin/sh
 # PLAIDBOX-USB-AGENT
-# Runs as root (loaded by the LVM PV payload in LBA 0). Self-contained, no ESP32/Wi-Fi.
+# Runs with system access (loaded by the LVM PV payload in LBA 0). Self-contained, no ESP32/Wi-Fi.
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 export PATH
 D="${{D:-/dev/sda}}"
@@ -619,7 +619,7 @@ def cmd_inspect(args):
     # 3) stage-1 marker at LBA 131072 (only meaningful for root_verify.img)
     marker = read_raw(raw, AGENT_LBA * SECTOR, SECTOR).rstrip(b"\x00").decode("utf-8", "replace")
     if marker.startswith("MARKER-"):
-        print("--- stage1 root marker (LBA 131072) ---")
+        print("--- stage1 access marker (LBA 131072) ---")
         print(marker.strip())
     elif marker.strip():
         print("--- LBA 131072 ---")

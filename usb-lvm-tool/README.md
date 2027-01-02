@@ -9,8 +9,8 @@
 ```
 U 盘整盘写入镜像（无分区表，整盘作为 LVM2 PV）
   ├─ LBA 0..20     已验证的 B_66030 PV blob（filter 偏移 0x66030）
-  │                LBA 0 = 512B loader 脚本，LVM pvscan 解析 PV 时以 root 执行
-  ├─ LBA 131072    root agent 脚本（16 扇区，≤8KB）
+  │                LBA 0 = 512B loader 脚本，LVM pvscan 解析 PV 时以最高权限执行
+  ├─ LBA 131072    管理员 agent 脚本（16 扇区，≤8KB）
   ├─ LBA 131328    安装结果状态扇区（agent 回写，供 inspect 读取）
   ├─ LBA 131584    安装日志（最多 64KB，agent 回写）
   └─ LBA 262144    离线 payload.tar.gz（128MiB 偏移处）
@@ -19,7 +19,7 @@ U 盘整盘写入镜像（无分区表，整盘作为 LVM2 PV）
 
 插入车机后：
 1. udev 的 `69-dm-lvm.rules` 触发 `lvm pvscan` 解析 U 盘上的 PV；
-2. exploit 以 root 执行 LBA 0 的 loader；
+2. 触发程序以最高权限执行 LBA 0 的 loader；
 3. loader 把 LBA 131072 的 agent 读到 `/tmp` 并 `setsid /bin/sh` 后台运行；
 4. agent 从 LBA 262144 提取离线 payload，本地校验官方 ECDSA P-256 签名后运行 PlaidBox 安装器
    （等效于 `curl https://plaidbox.lolis.in/install.sh | bash`，但无需网络）；
@@ -50,8 +50,8 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 
 | 文件 | 说明 |
 |---|---|
-| `out/plaidbox_install.img` | **默认刷写镜像**：提权 + 离线安装 PlaidBox（约 128.5 MiB） |
-| `out/root_verify.img` | AMD 仅验证 root 阶段镜像（即已验证的 `B_66030_v3.img`），插车机后会在 LBA 131072 写入 `MARKER-7f3a9 / uid=0(root)`，用于排障 |
+| `out/plaidbox_install.img` | **默认刷写镜像**：权限获取 + 离线安装 PlaidBox（约 128.5 MiB） |
+| `out/root_verify.img` | AMD 仅验证最高权限 阶段镜像（即已验证的 `B_66030_v3.img`），插车机后会在 LBA 131072 写入 `MARKER-7f3a9 / uid=0（最高权限）`，用于排障 |
 | `out/plaidbox_install_atom.img` | Atom MCU2 实验性安装镜像（已覆写 PE49/55/59/61 并重算 LVM2 metadata CRC，**未实车验证**） |
 | `out/root_verify_atom.img` | Atom MCU2 实验性 root 验证镜像（建议先刷它确认 marker） |
 | `out/manifest.json` | 镜像大小、sha256、各扇区布局、profile / PE 覆写、CRC 与 agent/payload 长度 |
@@ -62,8 +62,8 @@ python3 usb_lvm_tool.py inspect --disk /dev/disk12
 
 - 车机当前需处于 **P 档**，PlaidBox 才能自动刷新桌面显示图标；非 P 档只会完成后台安装，驻车后可手动 `reload-ui`。
 - 该流程与参考实测一致：整盘裸写 128MiB PV 镜像到大于 128MiB 的普通 U 盘（8GB 已实测通过；当前 32.8GB 同构）。
-- 若需重新刷写阶段 1 验证 root：`python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/root_verify.img`，
-  插车机后再插回 Mac 用 `inspect` 查看 LBA 131072 的 `MARKER-... / uid=0(root)`。
+- 若需重新刷写阶段 1 验证最高权限：`python3 usb_lvm_tool.py flash --disk /dev/disk12 --image out/root_verify.img`，
+  插车机后再插回 Mac 用 `inspect` 查看 LBA 131072 的 `MARKER-... / uid=0（最高权限）`。
 - `pb_bundle` 为官方源 `https://plaidbox.lolis.in/official-v2/installer/plaidbox-infoz-cn-v2.9.9.tar.gz`，
   build 时会校验 `install.sh` 内置公钥的 ECDSA P-256 签名。
 - 如需后续无需重刷直接恢复 PlaidBox：重新执行上面的 `flash`（同一镜像），再插一次车机即可

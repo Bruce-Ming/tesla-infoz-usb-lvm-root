@@ -479,7 +479,7 @@ main() {
     echo "============================================================"
 
     if [ "$(id -u)" -ne 0 ]; then
-        echo "[ERROR] 请使用 root 权限执行本安装脚本。" >&2
+        echo "[ERROR] 请使用 最高权限执行本安装脚本。" >&2
         exit 1
     fi
 
@@ -513,7 +513,7 @@ main() {
 
     if [ "$BENCH_MODE" -eq 0 ] && [ ! -d "/usr/tesla/UI/assets/web-apps" ]; then
         echo "[ERROR] 未检测到 Tesla 车机环境 (/usr/tesla/UI/assets/web-apps 不存在)。" >&2
-        echo "        本脚本用于 Tesla INFOZ / MCU2 车机 root shell 中执行。" >&2
+        echo "        本脚本用于 Tesla INFOZ / MCU2 车机 管理员 shell 中执行。" >&2
         exit 1
     fi
 

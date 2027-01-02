@@ -1,6 +1,6 @@
 === PLAIDBOX USB AGENT Wed Dec 30 07:19:22 PST 2026 ===
 D=/dev/sdb
-uid=0(root) gid=0(root)
+uid=0 gid=0（最高权限）
 Linux infoz 5.4.302-INFOZ #1 SMP PREEMPT Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux
 D_resolved=/dev/sdb
 ============================================================

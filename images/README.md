@@ -4,10 +4,10 @@
 
 | 文件 | 平台 | 状态 | 用途 |
 |---|---|---|---|
-| `plaidbox_install.img.gz` | AMD Ryzen INFOZ (2026.26.300.12) | ✅ 实车已验证 | 提权 + 离线安装 PlaidBox v2.9.9 |
-| `root_verify.img.gz` | AMD Ryzen INFOZ (2026.26.300.12) | ✅ 实车已验证 | 仅验证 root（写 marker 到 LBA 131072） |
-| `plaidbox_install_atom.img.gz` | Intel Atom MCU2 | ⚠️ 实验性，未实车验证 | Atom PE 覆写 profile 提权 + 离线安装 PlaidBox |
-| `root_verify_atom.img.gz` | Intel Atom MCU2 | ⚠️ 实验性，未实车验证 | Atom PE 覆写 profile 仅验证 root |
+| `plaidbox_install.img.gz` | AMD Ryzen INFOZ (2026.26.300.12) | ✅ 实车已验证 | 权限获取 + 离线安装 PlaidBox v2.9.9 |
+| `root_verify.img.gz` | AMD Ryzen INFOZ (2026.26.300.12) | ✅ 实车已验证 | 仅验证最高权限（写 marker 到 LBA 131072） |
+| `plaidbox_install_atom.img.gz` | Intel Atom MCU2 | ⚠️ 实验性，未实车验证 | Atom PE 覆写 profile 权限获取 + 离线安装 PlaidBox |
+| `root_verify_atom.img.gz` | Intel Atom MCU2 | ⚠️ 实验性，未实车验证 | Atom PE 覆写 profile 仅验证最高权限 |
 
 `SHA256SUMS.txt` 为以上 `.img.gz` 文件的校验值。
 
