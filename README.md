@@ -11,9 +11,14 @@
 
 ## 其他特斯拉车机项目
 
+### 我的项目
+
 - [特斯拉远程桌面](https://github.com/Bruce-Ming/tesla-remote-desktop)：用手机或电脑通过浏览器或 VNC 查看车机画面，在驻车时进行远程触控。适合远程调试和排查界面问题。
 - [Tesla FlClash](https://github.com/Bruce-Ming/tesla-flclash)：面向特斯拉车机的网络分流应用，支持按域名和 IP 配置规则，可让局域网和常用国内站点保持直连。
-- [TCarLink](https://github.com/sisyphusyi/TCarLink)：面向支持 ICCOA CarLink 的安卓手机，通过 PlaidBox 在特斯拉中控上使用有线或无线车联，支持触控回传。
+
+### 社区项目
+
+- [TCarLink](https://github.com/sisyphusyi/TCarLink)（作者 [sisyphusyi](https://github.com/sisyphusyi)）：面向支持 ICCOA CarLink 的安卓手机，通过 PlaidBox 在特斯拉中控上使用有线或无线车联，支持触控回传。
 
 ## 实车验证结果
 
