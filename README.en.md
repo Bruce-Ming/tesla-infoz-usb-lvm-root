@@ -6,6 +6,8 @@ English | [简体中文](README.md)
 
 Research materials and tools for an LVM2 physical-volume access research on **Tesla 2026.26.300.12 (INFOZ / AMD Ryzen, x86_64)**, with an **experimental Intel Atom MCU2 profile** (not yet validated on a vehicle). The project packages a direct USB-drive workflow: build and flash an image, install PlaidBox offline, then read the installation status and logs back on a Mac. No ESP32 or vehicle network connection is required for this workflow.
 
+Explore more infotainment apps and developer resources in [Awesome Tesla Apps](https://github.com/Bruce-Ming/awesome-tesla-apps).
+
 ## Vehicle test
 
 **User report:** A user reports that the project works on **2026.38.6 / AMD / HW4**. This report has not been independently verified by the project maintainers.

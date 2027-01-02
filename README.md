@@ -13,6 +13,7 @@
 
 ### 我的项目
 
+- [Awesome Tesla Apps](https://github.com/Bruce-Ming/awesome-tesla-apps)：特斯拉车机应用与开发资源目录，可按运行环境和用途查找项目。
 - [特斯拉远程桌面](https://github.com/Bruce-Ming/tesla-remote-desktop)：用手机或电脑通过浏览器或 VNC 查看车机画面，在驻车时进行远程触控。适合远程调试和排查界面问题。
 - [Tesla FlClash](https://github.com/Bruce-Ming/tesla-flclash)：面向特斯拉车机的网络分流应用，支持按域名和 IP 配置规则，可让局域网和常用国内站点保持直连。
 
