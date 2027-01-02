@@ -9,6 +9,11 @@
 
 本项目提供普通 U 盘直插方案，使用 `usb-lvm-tool/` 构建镜像并读取安装结果。
 
+## 其他特斯拉车机项目
+
+- [特斯拉远程桌面](https://github.com/Bruce-Ming/tesla-remote-desktop)：用手机或电脑通过浏览器或 VNC 查看车机画面，在驻车时进行远程触控。适合远程调试和排查界面问题。
+- [Tesla FlClash](https://github.com/Bruce-Ming/tesla-flclash)：面向特斯拉车机的网络分流应用，支持按域名和 IP 配置规则，可让局域网和常用国内站点保持直连。
+
 ## 实车验证结果
 
 **用户反馈：** 有用户报告本项目在 **2026.38.6 / AMD / HW4** 上可用；该反馈尚未由项目方独立验证。
